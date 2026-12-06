@@ -15,12 +15,15 @@ and the chute's edge strips the droop.
    - lift to Z35 and enter the chute by the stock route (X82.5, down to Y324, across to X95);
    - heat, prime 5 mm, purge 50 mm, retract 2;
    - the stock brush-wipe pattern while cooling below 170 °C;
-   - finish front-left once below 150 °C.
-4. Wait for the bed, hold the nozzle at 140 °C, then `G29` (level, mesh, touch home).
-5. Lift to Z10, go to the chute by the stock route, aux fan on if no chamber target, and heat to print
+   - back into the chute to cool below 150 °C (stock went to the front left).
+4. Wait for the bed, still over the chute, and hold the nozzle at 140 °C. With a chamber target, switch
+   the chamber heater off and wait 15 s there too (that's `G29`'s pause, moved out of it).
+5. Leave along X95 (`Z_TILT_ADJUST`'s first move is diagonal), then `G29` (level, mesh, touch home), and
+   set the chamber back.
+6. Lift to Z10, go to the chute by the stock route, aux fan on if no chamber target, and heat to print
    temperature there.
-6. `LEAVE_POOP_SHOOT` (out along X95): the chute strips the droop.
-7. Set the chamber, acceleration 1000, `SET_PRINT_STATS_INFO CURRENT_LAYER=1`.
+7. `LEAVE_POOP_SHOOT` (out along X95): the chute strips the droop.
+8. Set the chamber, acceleration 1000, `SET_PRINT_STATS_INFO CURRENT_LAYER=1`.
 
 The slicer's own purge line runs after this.
 
@@ -44,4 +47,6 @@ To undo: remove the include.
 
 - With the QIDI Box under Happy Hare, keep `T[initial_tool]` out of the start G-code when printing from
   the bypass. Otherwise Happy Hare loads gate 0.
+- For the print end and `PRIME_NOZZLE` waits, see
+  [Heat and Cool Over the Chute](../chute-heat-and-cool/README.md).
 - The stock version's Box flush passes aren't ported: they need the stock `CLEAR_FLUSH`, which is gone.

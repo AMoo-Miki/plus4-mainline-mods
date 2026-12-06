@@ -33,7 +33,10 @@ Replaces FreeDi's G28, which pushes the X motor 30 mm blind on every home.
 Z-tilt, adaptive mesh and a Cartographer touch home in `G29`, with the nozzle cooled first.
 
 ### [Chute Purge and Brush Wipe at Print Start](./content/print-start-chute-purge-and-wipe/README.md)
-The stock firmware's purge-and-wipe start, ported. The nozzle heats over the chute, and leaving the chute strips the droop.
+The stock firmware's purge-and-wipe start, ported. Every wait happens over the chute, and leaving the chute strips the droop.
+
+### [Heat and Cool Over the Chute: Print End and Nozzle Prime](./content/chute-heat-and-cool/README.md)
+`PRINT_END` and `PRIME_NOZZLE` wait over the chute, so the ooze falls there, not on the bed.
 
 ## QIDI Box with Happy Hare
 
@@ -41,7 +44,7 @@ The stock firmware's purge-and-wipe start, ported. The nozzle heats over the chu
 Fork, installer choices, and which FreeDi pieces to switch off. Start here for any Happy Hare mod.
 
 ### [Chute Parking for Load, Cut and Unload](./content/happy-hare-chute-parking/README.md)
-Load and pushback happen over the chute, and the head enters and leaves it safely.
+Load, pushback, cold-nozzle heating and cold pulls happen over the chute, and the head enters and leaves it safely.
 
 ### [Pause and Resume](./content/happy-hare-pause-resume/README.md)
 FreeDi's resume checks and nozzle prime, plus its SET_PRINT_STATS_INFO tweak, under Happy Hare.
