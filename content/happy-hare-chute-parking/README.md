@@ -15,14 +15,13 @@ land on the bed:
 | Bypass load and unload (fork option) | The same as a gate load and unload |
 | `MMU_COLD_PULL` (fork option) | The chute, before it heats |
 
-The head enters the chute by the stock route: X82.5 first, then down to Y324, then across to X95. It leaves
-along the X95 lane (FreeDi's `LEAVE_POOP_SHOOT`). Neither move is ever diagonal. Entering down the X95 lane
-(FreeDi's `GO_TO_POOP_SHOOT`) let a drooping strand catch the outside of the cleaner and fling it onto the bed.
+The head enters the chute at X106 and leaves along X95, never diagonally: see
+[Chute Entry and Exit](../chute-heat-and-cool/README.md).
 
 ## How
 
 - `_QPLUS_PARK_MOVE`, set as Happy Hare's `user_park_move_macro`, routes every park move into the chute
-  through `_QPLUS_MOVE_TO_TRASH` (stock route) and out of it along the X95 lane.
+  through `_QPLUS_GO_TO_CHUTE` and out of it through `_QPLUS_EXIT_CHUTE`.
 - `_QPLUS_LEAVE_CHUTE`, set as `user_pre_unload_extension`, heats a cold nozzle over the chute, then
   leaves the chute before the cut. It heats to what Happy Hare would: the current target, else the gate's
   temperature, else `default_extruder_temp`. Otherwise Happy Hare heats just before the cut, wherever the
@@ -40,7 +39,8 @@ You can't wrap `_MMU_CUT_TIP` itself: Happy Hare reads `_MMU_CUT_TIP_VARS` and `
 
 ## Requirements
 
-[Happy Hare for the QIDI Box](../happy-hare-qidi-box-install/README.md), FreeDi's `LEAVE_POOP_SHOOT`. The
+[Happy Hare for the QIDI Box](../happy-hare-qidi-box-install/README.md) and
+[Chute Entry and Exit](../chute-heat-and-cool/README.md). The
 bypass and cold-pull parks need the fork's `plus4` branch; the rest works on upstream.
 
 ## Install

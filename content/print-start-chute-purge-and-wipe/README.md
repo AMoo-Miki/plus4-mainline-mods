@@ -12,7 +12,7 @@ and the chute's edge strips the droop.
 1. Lights on, part fan on, start heating the bed, home (leaving the chute first if the head is in it).
 2. Set the chamber, part fan off.
 3. `CLEAR_AND_FLUSH`:
-   - lift to Z35 and enter the chute by the stock route (X82.5, down to Y324, across to X95);
+   - lift to Z35 and enter the chute at X106 (see [Chute Entry and Exit](../chute-heat-and-cool/README.md));
    - heat, prime 5 mm, purge 50 mm, retract 2;
    - the stock brush-wipe pattern while cooling below 170 °C;
    - back into the chute to cool below 150 °C (stock went to the front left).
@@ -20,7 +20,7 @@ and the chute's edge strips the droop.
    the chamber heater off and wait 15 s there too (that's `G29`'s pause, moved out of it).
 5. Leave along X95 (`Z_TILT_ADJUST`'s first move is diagonal), then `G29` (level, mesh, touch home), and
    set the chamber back.
-6. Lift to Z10, go to the chute by the stock route, aux fan on if no chamber target, and heat to print
+6. Lift to Z10, go to the chute (X106 entry), aux fan on if no chamber target, and heat to print
    temperature there.
 7. `LEAVE_POOP_SHOOT` (out along X95): the chute strips the droop.
 8. Set the chamber, acceleration 1000, `SET_PRINT_STATS_INFO CURRENT_LAYER=1`.
@@ -29,7 +29,8 @@ The slicer's own purge line runs after this.
 
 ## Requirements
 
-- FreeDi macros (`GO_TO_POOP_SHOOT`, `LEAVE_POOP_SHOOT`, `M141`), and a `G29` that does leveling, mesh and
+- [Chute Entry and Exit](../chute-heat-and-cool/README.md) (`plus4_chute.cfg`).
+- FreeDi's `M141`, and a `G29` that does leveling, mesh and
   touch home. See [Cartographer Touch in PRINT_START](../cartographer-touch-print-start/README.md).
 - Slicer start G-code calling `PRINT_START BED=[bed_temperature_initial_layer_single]
   HOTEND=[nozzle_temperature_initial_layer] CHAMBER=[chamber_temperature]`.
@@ -47,6 +48,8 @@ To undo: remove the include.
 
 - With the QIDI Box under Happy Hare, keep `T[initial_tool]` out of the start G-code when printing from
   the bypass. Otherwise Happy Hare loads gate 0.
-- For the print end and `PRIME_NOZZLE` waits, see
-  [Heat and Cool Over the Chute](../chute-heat-and-cool/README.md).
+- The stock wipe used to leave the PEI pad forward to Y300 and come back down the X95 lane before the
+  silicone strokes. It now goes straight back to the back row and slides left into the chute.
+- The quick Y318/Y322/Y308 shakes at X95 straight after the purge are kept as stock: they strip the purge
+  inside the chute lane.
 - The stock version's Box flush passes aren't ported: they need the stock `CLEAR_FLUSH`, which is gone.

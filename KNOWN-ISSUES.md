@@ -4,9 +4,6 @@ Open problems with these mods.
 
 ## Happy Hare / QIDI Box
 
-- **Untested: stock-route chute entry for Happy Hare parks.** Happy Hare's chute parks used to enter down
-  the X95 lane, where a drooping strand could catch the outside of the cleaner. They now use the stock
-  route. It's deployed, but hasn't run through a load or unload yet.
 - **The 10 mm gear tension before the cut may be unnecessary.** `variable_tension_length: 10.0` makes the
   Box gear pull the filament taut across the blade. Stock cuts fine without it. Not yet tested at 0.
 - **Bypass load doesn't reach the extruder gears.** With the bypass selected, `MMU_LOAD` only moves the
@@ -14,9 +11,9 @@ Open problems with these mods.
   is never gripped. Workaround: load bypass filament with FreeDi's `LOAD_FILAMENT` (screen) and purge at the
   chute. (The missing chute park is fixed by the fork's `extruder_only_macros`, not yet tested on the
   printer.)
-- **Untested: the chute waits.** Print end, cancel, `PRIME_NOZZLE`, the print-start bed and chamber waits,
-  cold-nozzle unloads, bypass parks and cold-pull parks all moved to the chute. They load without errors but
-  haven't run on the printer yet.
+- **Untested on the printer: the X106 entry and the PEI-pad cool-down.** They load without errors. Also not
+  yet run: `PRIME_NOZZLE`, cold-nozzle unloads, bypass parks and cold-pull parks. The print-start waits and
+  print end over the chute ran fine on a bypass print, before the X106 entry.
 - **The cut fragment is forgotten across a Klipper restart.** After a restart, Happy Hare purges only its
   default residual on the next load, not the ~62 mm piece left by the last cut.
 - **No Box flush at print start.** The stock `CLEAR_AND_FLUSH` flush passes need the stock `CLEAR_FLUSH`,

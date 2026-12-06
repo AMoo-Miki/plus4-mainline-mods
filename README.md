@@ -35,8 +35,9 @@ Z-tilt, adaptive mesh and a Cartographer touch home in `G29`, with the nozzle co
 ### [Chute Purge and Brush Wipe at Print Start](./content/print-start-chute-purge-and-wipe/README.md)
 The stock firmware's purge-and-wipe start, ported. Every wait happens over the chute, and leaving the chute strips the droop.
 
-### [Heat and Cool Over the Chute: Print End and Nozzle Prime](./content/chute-heat-and-cool/README.md)
-`PRINT_END` and `PRIME_NOZZLE` wait over the chute, so the ooze falls there, not on the bed.
+### [Chute Entry and Exit, Print End and Nozzle Prime](./content/chute-heat-and-cool/README.md)
+Enter the chute only at X106 and leave only along X95, so a hanging strand never catches. `PRINT_END` cools
+the nozzle sealed on the PEI pad, then parks in the chute. Needed by the other chute mods.
 
 ## QIDI Box with Happy Hare
 
