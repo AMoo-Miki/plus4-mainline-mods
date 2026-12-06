@@ -1,0 +1,27 @@
+# Cartographer Touch in PRINT_START
+
+## What it does
+
+Replaces FreeDi's `G29` with one that levels, meshes and sets Z with Cartographer touch:
+
+1. Turns the chamber heater off during the mesh (waits 15 s if it was on), and restores it after.
+2. Homes if needed, then `Z_TILT_ADJUST` and `G28 Z`.
+3. `BED_MESH_CALIBRATE ADAPTIVE=1 ADAPTIVE_MARGIN=5`.
+4. `_CARTO_TOUCH_READY`: Cartographer touch refuses above 150 °C, so if the nozzle is above 145 °C it
+   turns the heater off and runs the part fan until it's below.
+5. `CARTOGRAPHER_TOUCH_HOME` sets the exact Z from the nozzle touching the bed.
+
+## Requirements
+
+- Cartographer with the cartographer3d-plugin and a calibrated touch model.
+- `[z_tilt]` configured (FreeDi has it).
+- `homing_retract_dist: 0` on `[stepper_z]` (the plugin requires it).
+
+## Install
+
+1. In `macros.cfg`, comment out FreeDi's `[gcode_macro G29]`.
+2. Copy [`plus4_carto.cfg`](./plus4_carto.cfg) and `[include plus4_carto.cfg]` after `macros.cfg`.
+3. Call `G29` from `PRINT_START` once the bed is at temperature. The
+   [chute purge and wipe](../print-start-chute-purge-and-wipe/README.md) mod does this.
+
+To undo: remove the include and uncomment FreeDi's `G29`.
