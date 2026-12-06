@@ -4,10 +4,9 @@ Open problems with these mods.
 
 ## Happy Hare / QIDI Box
 
-- **Droop catches the cleaner on the X95 chute lane.** The `_QPLUS_PARK_MOVE` chute entry goes down the
-  X95 lane. A drooping strand can catch the outside of the cleaner and be flung onto the bed. The stock
-  route (X82.5 first, then Y324, then across to X95) didn't do this. The print-start mod already uses the
-  stock route; the Happy Hare park move doesn't yet.
+- **Untested: stock-route chute entry for Happy Hare parks.** Happy Hare's chute parks used to enter down
+  the X95 lane, where a drooping strand could catch the outside of the cleaner. They now use the stock
+  route. It's deployed, but hasn't run through a load or unload yet.
 - **The 10 mm gear tension before the cut may be unnecessary.** `variable_tension_length: 10.0` makes the
   Box gear pull the filament taut across the blade. Stock cuts fine without it. Not yet tested at 0.
 - **Bypass load doesn't reach the extruder gears or park at the chute.** With the bypass selected,

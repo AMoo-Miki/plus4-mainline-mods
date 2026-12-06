@@ -13,13 +13,14 @@ land on the bed:
 | Straight after the cut, before the pushback | The chute: the pushback extrudes the cut piece there |
 | Pause | The chute, 30 mm above the print |
 
-Entering and leaving the chute always goes along the X95 lane (FreeDi's `GO_TO_POOP_SHOOT` /
-`LEAVE_POOP_SHOOT`), never diagonally.
+The head enters the chute by the stock route: X82.5 first, then down to Y324, then across to X95. It leaves
+along the X95 lane (FreeDi's `LEAVE_POOP_SHOOT`). Neither move is ever diagonal. Entering down the X95 lane
+(FreeDi's `GO_TO_POOP_SHOOT`) let a drooping strand catch the outside of the cleaner and fling it onto the bed.
 
 ## How
 
-- `_QPLUS_PARK_MOVE`, set as Happy Hare's `user_park_move_macro`, routes every park move into or out of
-  the chute through the lane.
+- `_QPLUS_PARK_MOVE`, set as Happy Hare's `user_park_move_macro`, routes every park move into the chute
+  through `_QPLUS_MOVE_TO_TRASH` (stock route) and out of it along the X95 lane.
 - `_QPLUS_LEAVE_CHUTE`, set as `user_pre_unload_extension`, leaves the chute before the cut.
 - `_QPLUS_MMU_EVENT`, set as `user_mmu_event_extension`, goes to the chute on the `filament_cut` event.
   Happy Hare fires that event after the cut strikes and before the pushback.
@@ -53,7 +54,3 @@ You can't wrap `_MMU_CUT_TIP` itself: Happy Hare reads `_MMU_CUT_TIP_VARS` and `
 
 To undo: put the variables back to `-999, -999, ...` and `""`, and remove the include.
 
-## Known issue
-
-A drooping strand can catch the outside of the cleaner on the X95 lane. See
-[KNOWN-ISSUES.md](../../KNOWN-ISSUES.md).
