@@ -57,3 +57,7 @@ Uses the toolhead hall sensor to pause a bypass print on runout, debounced again
 ## Known Issues
 
 See [KNOWN-ISSUES.md](./KNOWN-ISSUES.md).
+
+## License
+
+GPL-3.0, the same as Klipper and Happy Hare. See [LICENSE](./LICENSE).
