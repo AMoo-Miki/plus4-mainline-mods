@@ -17,7 +17,12 @@ upstream `development` plus:
   toolhead distances;
 - runout detection when printing from the bypass, with a debounced hall sensor (see
   [Bypass Runout](../happy-hare-bypass-runout/README.md));
-- Moonraker update-manager entries pointing at the fork, so updates follow it.
+- Moonraker update-manager entries pointing at the fork, so updates follow it;
+- the Box dryer's AHT sensor on the hardware `i2c3` bus (stock QIDI Box firmware has no software I2C);
+- an optional slicer tool for the bypass (`slicer_bypass_tool: 1` in `mmu.cfg`). The tool after the last
+  gate (`T4` with one Box) selects the bypass, as on stock. Switching from a gate to the bypass unloads
+  the gate, then pauses if the bypass is empty. Switching from the bypass to a gate unloads the bypass and
+  pauses so you can pull its filament out of the toolhead path. A loaded bypass stays loaded at print end.
 
 ## Install
 
@@ -41,6 +46,9 @@ upstream `development` plus:
 
 - FreeDi's `macros.cfg` still has `DISABLE_ALL_SENSOR` / `ENABLE_ALL_SENSOR`, which call the old hall
   sensor commands. Don't call them from slicer G-code any more: Happy Hare manages the sensors.
+- Start G-code: `MMU_START_SETUP ...`, `MMU_START_CHECK`, `MMU_START_LOAD_INITIAL_TOOL`, then
+  `PRINT_START`. End G-code: `MMU_END` before `PRINT_END`. Change filament: `T[next_extruder]`. With the
+  bypass tool on, add one more filament in the slicer for the bypass.
 - QIDI's slicer printer profile sends `T[initial_tool]` in the start G-code and `UNLOAD_FILAMENT` at the
   end. Under Happy Hare, `T0` loads gate 0 and `UNLOAD_FILAMENT` is FreeDi's manual unload. Review your
   start and end G-code before the first print.
