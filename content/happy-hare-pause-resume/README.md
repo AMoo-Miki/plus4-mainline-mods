@@ -4,12 +4,16 @@
 
 Happy Hare replaces `PAUSE`, `RESUME` and `CANCEL_PRINT`. These hooks keep FreeDi's behaviour on top:
 
-- **`_QPLUS_PAUSE`** (`user_pause_extension`): remembers the hotend target and the part-fan speed.
+- **`_QPLUS_PAUSE`** (`user_pause_extension`): remembers the hotend target and the part-fan speed. On a
+  plain pause (a `PAUSE` from the screen or the G-code) it also turns the hotend off and keeps the motors
+  holding for up to 24 hours, as stock does, so Z keeps its position. A pause Happy Hare raises for an MMU
+  error keeps Happy Hare's own handling: the nozzle stays hot for a while, so the filament can be fixed.
 - **`_QPLUS_RESUME`** (`user_resume_extension`), before Happy Hare restores the position:
-  - refuses to resume if Z lost its position (idle timeout);
-  - if X/Y were lost, lifts 5 mm (`PRIME_NOZZLE` re-homes them);
-  - if a hotend temperature was saved and filament is loaded, runs `PRIME_NOZZLE` (heat, purge at the
-    chute, wipe, leave the chute), then restores the temperature and the fan.
+  - refuses to resume if Z lost its position;
+  - if X/Y were lost, lifts 5 mm and homes them;
+  - if a hotend temperature was saved, reheats over the chute. If filament is loaded, it purges 55 mm and
+    wipes hot on the brush, as stock does. Then it leaves the chute along X95 and restores the fan;
+  - puts the idle timeout back.
 - **`SET_PRINT_STATS_INFO`**: FreeDi turns the chamber heater off above Z260 (it blows on the bed's left
   side there). This keeps that and Happy Hare's pause-at-layer support in one macro.
 - **Cancel**: set `variable_user_cancel_extension: "PRINT_END"` so a cancel runs FreeDi's end sequence.
@@ -17,7 +21,8 @@ Happy Hare replaces `PAUSE`, `RESUME` and `CANCEL_PRINT`. These hooks keep FreeD
 ## Requirements
 
 [Happy Hare for the QIDI Box](../happy-hare-qidi-box-install/README.md), with FreeDi's `PAUSE`, `RESUME`,
-`CANCEL_PRINT` and `SET_PRINT_STATS_INFO` commented out. For the pause park position, see
+`CANCEL_PRINT` and `SET_PRINT_STATS_INFO` commented out, and
+[Chute Entry and Exit](../chute-heat-and-cool/README.md). For the pause park position, see
 [Chute Parking](../happy-hare-chute-parking/README.md).
 
 ## Install

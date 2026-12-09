@@ -6,16 +6,14 @@ Open problems with these mods.
 
 - **The 10 mm gear tension before the cut may be unnecessary.** `variable_tension_length: 10.0` makes the
   Box gear pull the filament taut across the blade. Stock cuts fine without it. Not yet tested at 0.
-- **Bypass load doesn't reach the extruder gears.** With the bypass selected, `MMU_LOAD` only moves the
+- **Bypass load may not reach the extruder gears.** With the bypass selected, `MMU_LOAD` only moves the
   extruder. On the Plus4 the hall sensor sits about 45 mm above the gears, so filament fed just to the hall
-  is never gripped. Workaround: load bypass filament with FreeDi's `LOAD_FILAMENT` (screen) and purge at the
-  chute. (The missing chute park is fixed by the fork's `extruder_only_macros`, not yet tested on the
-  printer.)
-- **Untested on the printer: the X106 entry and the PEI-pad cool-down.** They load without errors. Also not
-  yet run: `PRIME_NOZZLE`, cold-nozzle unloads, bypass parks and cold-pull parks. The print-start waits and
-  print end over the chute ran fine on a bypass print, before the X106 entry.
-- **The cut fragment is forgotten across a Klipper restart.** After a restart, Happy Hare purges only its
-  default residual on the next load, not the ~62 mm piece left by the last cut.
+  may never be gripped. The screen's Load button now uses this path too, and it is not yet tested on the
+  printer. If it fails, push the filament down to the gears by hand while the load runs.
+- **Untested on the printer:** heating in the chute before loads and unloads, the cool-down on the PEI pad
+  after filament work, the screen's Load and Unload through Happy Hare, `G28 Z` from the chute, the new
+  pause and resume, and the cold-pull park. Tested: the X106 entry and X95 exit, `PRIME_NOZZLE`, a cold
+  bypass unload with its cut, and print start and print end over the chute on a bypass print.
 - **No Box flush at print start.** The stock `CLEAR_AND_FLUSH` flush passes need the stock `CLEAR_FLUSH`,
   which is gone. Multi-colour print start isn't designed yet.
 

@@ -14,12 +14,14 @@ If the head is already near an edge, that move crashes it. This `G28` replaces i
 - **Z:** homes at the bed centre (Cartographer scan), then lifts to Z20. A full `G28` then parks at the
   rear centre, like FreeDi.
 - **Partial homes:** `G28 X`, `G28 Y` and `G28 Z` work. Homing Y with X unknown also homes X first, so Y
-  never homes at an unknown X near the cutter.
+  never homes at an unknown X near the cutter. A `G28 Z` from the chute first leaves it along X95, so
+  the move to the bed centre can't cross the chute walls.
 
 ## Requirements
 
 - FreeDi on a Plus4 (TMC2240 `stepper_x` / `stepper_y`, sensorless XY).
 - A probe that homes Z through `G28 Z`, such as Cartographer.
+- [Chute Entry and Exit](../chute-heat-and-cool/README.md), for `_QPLUS_EXIT_CHUTE`.
 
 ## Install
 
