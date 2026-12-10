@@ -12,6 +12,9 @@ Replaces FreeDi's `G29` with one that levels, meshes and sets Z with Cartographe
    below.
 5. `CARTOGRAPHER_TOUCH_HOME` sets the exact Z from the nozzle touching the bed.
 
+It also replaces FreeDi's `CALIBRATE_Z_OFFSET`, which calls `PROBE_CALIBRATE` (gone with `[probe]`), with
+one that runs `CARTOGRAPHER_TOUCH_CALIBRATE` after leveling.
+
 ## Requirements
 
 - Cartographer with the cartographer3d-plugin and a calibrated touch model.
@@ -20,9 +23,10 @@ Replaces FreeDi's `G29` with one that levels, meshes and sets Z with Cartographe
 
 ## Install
 
-1. In `macros.cfg`, comment out FreeDi's `[gcode_macro G29]`.
+1. In `macros.cfg`, comment out FreeDi's `[gcode_macro G29]` and `[gcode_macro CALIBRATE_Z_OFFSET]`. (The
+   test printer has the same macros edited in place in `macros.cfg` instead.)
 2. Copy [`plus4_carto.cfg`](./plus4_carto.cfg) and `[include plus4_carto.cfg]` after `macros.cfg`.
 3. Call `G29` from `PRINT_START` once the bed is at temperature. The
    [chute purge and wipe](../print-start-chute-purge-and-wipe/README.md) mod does this.
 
-To undo: remove the include and uncomment FreeDi's `G29`.
+To undo: remove the include and uncomment FreeDi's `G29` and `CALIBRATE_Z_OFFSET`.

@@ -53,4 +53,5 @@ To undo: remove the include.
   silicone strokes. It now goes straight back to the back row and slides left into the chute.
 - The quick Y318/Y322/Y308 shakes at X95 straight after the purge are kept as stock: they strip the purge
   inside the chute lane.
-- The stock version's Box flush passes aren't ported: they need the stock `CLEAR_FLUSH`, which is gone.
+- The stock version's Box flush passes aren't ported, and aren't needed: Happy Hare purges every Box load
+  at the chute with the slicer's flush volumes.

@@ -12,7 +12,8 @@ Open problems with these mods.
   printer. If it fails, push the filament down to the gears by hand while the load runs.
 - **Untested on the printer:** heating in the chute before loads and unloads, the cool-down on the PEI pad
   after filament work, the screen's Load and Unload through Happy Hare, `G28 Z` from the chute, the new
-  pause and resume, and the cold-pull park. Tested: the X106 entry and X95 exit, `PRIME_NOZZLE`, a cold
+  pause and resume, the cold-pull park, and the bypass slicer tool (`slicer_bypass_tool`, off on the
+  test printer until its fixes are deployed). Tested: the X106 entry and X95 exit, `PRIME_NOZZLE`, a cold
   bypass unload with its cut, and print start and print end over the chute on a bypass print.
 - **Multi-colour purging is untested at the printer.** Happy Hare purges at the chute on every load
   (`_MMU_PURGE`, `force_purge_standalone: 1`), using the slicer's flush volumes, so the stock Box flush
@@ -21,8 +22,8 @@ Open problems with these mods.
 
 ## General
 
-- **Macro names must not contain digits.** Klipper treats `NAME4_SUFFIX` as command `NAME4` with a
-  parameter, so `_PLUS4_PARK_MOVE` is an unknown command and is silently skipped. That's why these mods
-  use the `_QPLUS_` prefix.
+- **Macro names must not have a digit in the middle.** Klipper reads `_PLUS4_PARK_MOVE` as command
+  `_PLUS4` with a parameter. A macro calling it only gets `Unknown command` in the console and carries
+  on without it. That's why these mods use the `_QPLUS_` prefix.
 - **`FIRMWARE_RESTART` doesn't load new Python code.** After updating Happy Hare (or any Klipper extra),
   restart the Klipper service. Otherwise new config options are rejected as invalid.
