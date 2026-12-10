@@ -25,7 +25,8 @@ and the chute's edge strips the droop.
 7. `LEAVE_POOP_SHOOT` (out along X95): the chute strips the droop.
 8. Set the chamber, acceleration 1000, `SET_PRINT_STATS_INFO CURRENT_LAYER=1`.
 
-The slicer's own purge line runs after this.
+Any purge line in the slicer's start G-code runs after this. The Happy Hare profile has none: the chute
+purge replaces it.
 
 ## Requirements
 

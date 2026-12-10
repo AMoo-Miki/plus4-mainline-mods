@@ -7,8 +7,9 @@ Replaces FreeDi's `G29` with one that levels, meshes and sets Z with Cartographe
 1. Turns the chamber heater off during the mesh (waits 15 s if it was on), and restores it after.
 2. Homes if needed, then `Z_TILT_ADJUST` and `G28 Z`.
 3. `BED_MESH_CALIBRATE ADAPTIVE=1 ADAPTIVE_MARGIN=5`.
-4. `_CARTO_TOUCH_READY`: Cartographer touch refuses above 150 °C, so if the nozzle is above 145 °C it
-   turns the heater off and runs the part fan until it's below.
+4. `_CARTO_TOUCH_READY`: Cartographer touch refuses when the nozzle temperature or its target is above
+   150 °C, so if either is above 145 °C it turns the heater off and runs the part fan until the nozzle is
+   below.
 5. `CARTOGRAPHER_TOUCH_HOME` sets the exact Z from the nozzle touching the bed.
 
 ## Requirements

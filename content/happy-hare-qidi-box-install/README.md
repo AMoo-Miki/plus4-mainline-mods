@@ -50,5 +50,6 @@ upstream `development` plus:
   `PRINT_START`. End G-code: `MMU_END` before `PRINT_END`. Change filament: `T[next_extruder]`. With the
   bypass tool on, add one more filament in the slicer for the bypass.
 - QIDI's slicer printer profile sends `T[initial_tool]` in the start G-code and `UNLOAD_FILAMENT` at the
-  end. Under Happy Hare, `T0` loads gate 0 and `UNLOAD_FILAMENT` is FreeDi's manual unload. Review your
-  start and end G-code before the first print.
+  end. Under Happy Hare, `T0` loads gate 0, and with the
+  [chute parking](../happy-hare-chute-parking/README.md) mod `UNLOAD_FILAMENT` goes through Happy Hare.
+  Review your start and end G-code before the first print.

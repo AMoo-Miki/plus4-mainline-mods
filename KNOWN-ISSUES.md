@@ -15,8 +15,9 @@ Open problems with these mods.
   pause and resume, and the cold-pull park. Tested: the X106 entry and X95 exit, `PRIME_NOZZLE`, a cold
   bypass unload with its cut, and print start and print end over the chute on a bypass print.
 - **Multi-colour purging is untested at the printer.** Happy Hare purges at the chute on every load
-  (`_MMU_PURGE`, `force_purge_standalone: 1`), using the slicer's flush volumes. The stock `CLEAR_AND_FLUSH`
-  isn't needed, but the chute's capacity over a print with many changes is unknown.
+  (`_MMU_PURGE`, `force_purge_standalone: 1`), using the slicer's flush volumes, so the stock Box flush
+  passes aren't needed. The chute's capacity over a print with many changes is unknown. At print start the
+  initial-tool load purges, then `CLEAR_AND_FLUSH` primes another 55 mm; the prime may be more than needed.
 
 ## General
 
