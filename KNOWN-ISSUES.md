@@ -13,7 +13,7 @@ Open problems with these mods.
 - **Untested on the printer:** heating in the chute before loads and unloads, the cool-down on the PEI pad
   after filament work, the screen's Load and Unload through Happy Hare, `G28 Z` from the chute, the new
   pause and resume, the cold-pull park, and the bypass slicer tool (`slicer_bypass_tool`, off on the
-  test printer until its fixes are deployed). Tested: the X106 entry and X95 exit, `PRIME_NOZZLE`, a cold
+  test printer until the Happy-Hare branch `fix/slicer-bypass-review` is reviewed, merged and deployed). Tested: the X106 entry and X95 exit, `PRIME_NOZZLE`, a cold
   bypass unload with its cut, and print start and print end over the chute on a bypass print.
 - **Multi-colour purging is untested at the printer.** Happy Hare purges at the chute on every load
   (`_MMU_PURGE`, `force_purge_standalone: 1`), using the slicer's flush volumes, so the stock Box flush

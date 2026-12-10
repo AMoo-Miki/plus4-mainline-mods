@@ -18,7 +18,8 @@ one that runs `CARTOGRAPHER_TOUCH_CALIBRATE` after leveling.
 ## Requirements
 
 - Cartographer with the cartographer3d-plugin and a calibrated touch model.
-- `[z_tilt]` configured (FreeDi has it).
+- `[z_tilt]` configured (FreeDi has it). Its `points` are nozzle positions, so shift them by the
+  Cartographer's `x_offset`/`y_offset` if the coil can't reach them.
 - `homing_retract_dist: 0` on `[stepper_z]` (the plugin requires it).
 
 ## Install

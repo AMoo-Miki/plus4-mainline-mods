@@ -19,7 +19,8 @@ upstream `development` plus:
   [Bypass Runout](../happy-hare-bypass-runout/README.md));
 - Moonraker update-manager entries pointing at the fork, so updates follow it;
 - the Box dryer's AHT sensor on the hardware `i2c3` bus (stock QIDI Box firmware has no software I2C);
-- an optional slicer tool for the bypass (`slicer_bypass_tool: 1` in `mmu.cfg`). The tool after the last
+- an optional slicer tool for the bypass (`slicer_bypass_tool: 1` in `mmu.cfg`; untested, see
+  [KNOWN-ISSUES](../../KNOWN-ISSUES.md)). The tool after the last
   gate (`T4` with one Box) selects the bypass, as on stock. Switching from a gate to the bypass unloads
   the gate, then pauses if the bypass is empty. Switching from the bypass to a gate unloads the bypass and
   pauses so you can pull its filament out of the toolhead path. A loaded bypass stays loaded at print end.
